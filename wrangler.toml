@@ -1,5 +1,14 @@
 name = "qis-beacon"
 compatibility_date = "2025-01-01"
+main = "worker.js"
 
+# 本仓库接了 Cloudflare Workers 的 Git 自动构建：每次推送都会按这份配置重新部署。
+# 2026-12-05 前这里是纯静态配置，推一次信标就把走 R2 的安装包路由顶掉，Workers 线路 APK 全 404。
+# 安装包放 R2（单文件超 25 MiB 静态资源上限），信标等小文件走静态资源；.assetsignore 挡掉配置与脚本。
 [assets]
 directory = "."
+binding = "ASSETS"
+
+[[r2_buckets]]
+binding = "APK"
+bucket_name = "qis-apk"

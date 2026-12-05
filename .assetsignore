@@ -1,0 +1,7 @@
+.git
+.github
+.wrangler
+wrangler.toml
+worker.js
+.assetsignore
+node_modules
